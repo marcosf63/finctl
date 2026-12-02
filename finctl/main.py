@@ -15,7 +15,7 @@ import typer
 from rich.console import Console
 
 from finctl import __version__
-from finctl.commands import auth_cmd, category, report, transaction
+from finctl.commands import auth_cmd, category, export, report, transaction
 from finctl.database import init_db
 
 app = typer.Typer(
@@ -121,6 +121,16 @@ app.add_typer(
     report.app,
     name="report",
     help="📊 Gerar relatórios financeiros.",
+)
+
+# ---------------------------------------------------------------------------
+# Export command: finctl export
+# ---------------------------------------------------------------------------
+
+app.add_typer(
+    export.app,
+    name="export",
+    help="📤 Exportar transações para CSV.",
 )
 
 
