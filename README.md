@@ -199,6 +199,35 @@ Exibe gastos e receitas por categoria com barra visual de percentual e percentua
 
 ---
 
+### Exportação
+
+**Exportar para CSV:**
+
+```bash
+# Saída no terminal (útil para pipes)
+finctl export
+
+# Salvar em arquivo
+finctl export -o relatorio.csv
+
+# Com filtros
+finctl export -o dezembro.csv --mes 12 --ano 2026
+finctl export -o despesas.csv --tipo despesa
+finctl export -o moradia.csv --categoria "Moradia"
+```
+
+| Opção | Descrição |
+|---|---|
+| `--saida`, `-o` | Caminho do arquivo CSV de saída. Padrão: stdout |
+| `--mes`, `-m` | Filtrar pelo mês (1-12) |
+| `--ano`, `-a` | Filtrar pelo ano |
+| `--tipo`, `-t` | Filtrar por tipo: `receita` ou `despesa` |
+| `--categoria`, `-c` | Filtrar por nome de categoria |
+
+O CSV gerado contém as colunas: `id`, `data`, `tipo`, `categoria`, `valor`, `descricao`.
+
+---
+
 ## Armazenamento de Dados
 
 Todos os dados são armazenados localmente no diretório `~/.finctl/`:
