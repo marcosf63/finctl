@@ -228,6 +228,29 @@ O CSV gerado contém as colunas: `id`, `data`, `tipo`, `categoria`, `valor`, `de
 
 ---
 
+### Importação
+
+**Importar de um CSV:**
+
+```bash
+# Validar sem gravar (recomendado antes de importar)
+finctl import transacoes.csv --dry-run
+
+# Importar de verdade
+finctl import transacoes.csv
+```
+
+| Argumento/Opção | Descrição |
+|---|---|
+| `arquivo` | Caminho do arquivo CSV a importar |
+| `--dry-run` | Valida todas as linhas sem gravar nada no banco |
+
+O CSV deve conter as colunas: `data` (AAAA-MM-DD), `tipo` (receita|despesa), `categoria`, `valor`, `descricao` (opcional). A coluna `id` é ignorada — útil para reimportar um arquivo gerado pelo `finctl export`.
+
+Linhas com erro (categoria inexistente, data inválida, valor negativo etc.) são exibidas em vermelho com o motivo; as demais são importadas normalmente. O comando retorna código 1 se houver qualquer linha ignorada.
+
+---
+
 ## Armazenamento de Dados
 
 Todos os dados são armazenados localmente no diretório `~/.finctl/`:
@@ -259,4 +282,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **0.2.0**
+Versão atual: **0.3.0**
