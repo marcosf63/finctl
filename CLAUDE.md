@@ -68,6 +68,12 @@ Todos os testes usam o mesmo padrão de isolamento:
 
 Testes de autenticação (`test_auth.py`) **não** fazem patch de `require_session` — exercem o fluxo real de bcrypt + arquivo de sessão.
 
+## Skill para agentes de IA
+
+`skill/finctl.md` — instrui agentes de IA a operar o `finctl` via CLI. Cobre autenticação, categorias, transações, saldo, relatórios, export/import e diretrizes de comportamento (ex: sempre usar `--force` no delete, formato de datas, separador decimal).
+
+Ao adicionar ou alterar comandos, atualizar também `skill/finctl.md`.
+
 ## Documentation Upkeep
 
 A cada iteração que adicione, remova ou altere funcionalidades:
