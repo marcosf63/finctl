@@ -28,26 +28,29 @@ CLI para controle de finanças pessoais no terminal. Gerencie receitas, despesas
 
 ## Pré-requisitos
 
-- Python 3.11 ou superior
 - [uv](https://docs.astral.sh/uv/) instalado
 
 ## Instalação
 
 ```bash
-# Clone o repositório
+# Instalar como uv tool (recomendado)
+uv tool install git+https://github.com/marcosf63/finctl.git
+
+# Verificar a instalação
+finctl --help
+```
+
+Após instalar, o comando `finctl` fica disponível globalmente sem necessidade de ativar ambiente virtual.
+
+### Instalação local (para desenvolvimento)
+
+```bash
 git clone https://github.com/marcosf63/finctl.git
 cd finctl
 
-# Crie o ambiente virtual e instale as dependências
-uv venv
-source .venv/bin/activate   # Linux/macOS
-# .venv\Scripts\activate    # Windows
-
-# Instale o projeto em modo editável
+uv venv && source .venv/bin/activate
 uv pip install -e .
-
-# Verifique a instalação
-finctl --help
+uv sync --dev   # instala pytest
 ```
 
 ## Uso
@@ -304,4 +307,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **0.8.0**
+Versão atual: **0.9.0**

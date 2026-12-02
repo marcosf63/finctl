@@ -4,11 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Setup
 
+**Uso como uv tool (usuário final):**
+```bash
+uv tool install git+https://github.com/marcosf63/finctl.git
+```
+
+**Desenvolvimento local:**
 ```bash
 uv venv && source .venv/bin/activate
 uv pip install -e .          # instala o pacote em modo editável
 uv sync --dev                # instala dependências de desenvolvimento (pytest)
 ```
+
+Ao alterar a versão em `pyproject.toml`, rodar `uv pip install -e .` para atualizar o metadata local, ou `uv tool upgrade finctl` para atualizar a tool instalada.
 
 ## Common Commands
 
