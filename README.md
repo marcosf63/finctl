@@ -276,6 +276,12 @@ Linhas com erro (categoria inexistente, data inválida, valor negativo etc.) sã
 
 ---
 
+### Skill para agentes de IA
+
+O arquivo [`skill/finctl.md`](skill/finctl.md) descreve todos os comandos, regras de uso e diretrizes para que um agente de IA opere o `finctl` via CLI de forma autônoma e segura.
+
+---
+
 ## Armazenamento de Dados
 
 Todos os dados são armazenados localmente no diretório `~/.finctl/`:
@@ -307,4 +313,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **0.9.0**
+Versão atual: **1.0.0**
