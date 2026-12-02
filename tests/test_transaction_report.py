@@ -952,3 +952,380 @@ class TestReportCategorias:
         # 600/1000 = 60.0%, 400/1000 = 40.0%
         assert "60.0%" in result.output
         assert "40.0%" in result.output
+
+
+# ---------------------------------------------------------------------------
+# finctl edit tests
+# ---------------------------------------------------------------------------
+
+
+def _fetch_transaction_row(db_path, user_id: int, tx_id: int) -> dict:
+    """Return a transaction row as a plain dict for direct DB assertions."""
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        row = conn.execute(
+            """
+            SELECT t.*, c.name AS category_name
+            FROM transactions t
+            JOIN categories c ON c.id = t.category_id
+            WHERE t.user_id = ? AND t.id = ?
+            """,
+            (user_id, tx_id),
+        ).fetchone()
+        return dict(row) if row is not None else {}
+    finally:
+        conn.close()
+
+
+class TestEditTransaction:
+    """Tests for `finctl edit <id> [--valor] [--categoria] [--desc] [--data]`."""
+
+    # ------------------------------------------------------------------
+    # Happy-path: individual field updates
+    # ------------------------------------------------------------------
+
+    def test_edit_valor_exits_0(self, seeded_db):
+        """edit <id> --valor with a valid positive amount exits 0."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=1000.0, data="2024-01-10",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "2000.00"])
+
+        assert result.exit_code == 0
+
+    def test_edit_valor_shows_success_message(self, seeded_db):
+        """edit --valor prints the updated transaction info."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=1000.0, data="2024-01-10",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "2000.00"])
+
+        assert result.exit_code == 0
+        assert "atualizada" in result.output.lower() or str(tx_id) in result.output
+
+    def test_edit_valor_persists_in_db(self, seeded_db):
+        """edit --valor actually changes the amount stored in the database."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=1000.0, data="2024-01-10",
+        )
+
+        RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "3500.50"])
+
+        row = _fetch_transaction_row(db_path, user_id, tx_id)
+        assert row["amount"] == 3500.50
+
+    def test_edit_categoria_exits_0(self, seeded_db):
+        """edit <id> --categoria with a compatible category exits 0."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-02-05",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--categoria", _RECEITA_CAT2])
+
+        assert result.exit_code == 0
+
+    def test_edit_categoria_persists_in_db(self, seeded_db):
+        """edit --categoria changes the category stored in the database."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-02-05",
+        )
+
+        RUNNER.invoke(app, ["edit", str(tx_id), "--categoria", _RECEITA_CAT2])
+
+        row = _fetch_transaction_row(db_path, user_id, tx_id)
+        assert row["category_name"].lower() == _RECEITA_CAT2.lower()
+
+    def test_edit_desc_exits_0(self, seeded_db):
+        """edit <id> --desc with a new description exits 0."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=200.0, data="2024-03-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--desc", "Almoço executivo"])
+
+        assert result.exit_code == 0
+
+    def test_edit_desc_persists_in_db(self, seeded_db):
+        """edit --desc stores the new description in the database."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=200.0, data="2024-03-01",
+        )
+
+        RUNNER.invoke(app, ["edit", str(tx_id), "--desc", "Almoço executivo"])
+
+        row = _fetch_transaction_row(db_path, user_id, tx_id)
+        assert row["description"] == "Almoço executivo"
+
+    def test_edit_data_exits_0(self, seeded_db):
+        """edit <id> --data with a valid ISO date exits 0."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=150.0, data="2024-04-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--data", "2024-04-15"])
+
+        assert result.exit_code == 0
+
+    def test_edit_data_persists_in_db(self, seeded_db):
+        """edit --data updates the date stored in the database."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=150.0, data="2024-04-01",
+        )
+
+        RUNNER.invoke(app, ["edit", str(tx_id), "--data", "2024-04-15"])
+
+        row = _fetch_transaction_row(db_path, user_id, tx_id)
+        assert row["date"] == "2024-04-15"
+
+    # ------------------------------------------------------------------
+    # Happy-path: multiple fields at once
+    # ------------------------------------------------------------------
+
+    def test_edit_multiple_fields_exits_0(self, seeded_db):
+        """edit with several flags provided at once exits 0."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=1000.0, data="2024-05-01",
+        )
+
+        result = RUNNER.invoke(
+            app,
+            [
+                "edit", str(tx_id),
+                "--valor", "1800.00",
+                "--categoria", _RECEITA_CAT2,
+                "--desc", "Projeto novo",
+                "--data", "2024-05-20",
+            ],
+        )
+
+        assert result.exit_code == 0
+
+    def test_edit_multiple_fields_all_persist_in_db(self, seeded_db):
+        """When several fields are edited at once, all changes are stored."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=1000.0, data="2024-05-01",
+        )
+
+        RUNNER.invoke(
+            app,
+            [
+                "edit", str(tx_id),
+                "--valor", "1800.00",
+                "--categoria", _RECEITA_CAT2,
+                "--desc", "Projeto novo",
+                "--data", "2024-05-20",
+            ],
+        )
+
+        row = _fetch_transaction_row(db_path, user_id, tx_id)
+        assert row["amount"] == 1800.00
+        assert row["category_name"].lower() == _RECEITA_CAT2.lower()
+        assert row["description"] == "Projeto novo"
+        assert row["date"] == "2024-05-20"
+
+    # ------------------------------------------------------------------
+    # Error cases
+    # ------------------------------------------------------------------
+
+    def test_edit_no_fields_exits_1(self, seeded_db):
+        """edit with no optional fields provided exits 1."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-06-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id)])
+
+        assert result.exit_code == 1
+
+    def test_edit_no_fields_shows_error_message(self, seeded_db):
+        """edit with no fields prints an informative error about required options."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-06-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id)])
+
+        assert result.exit_code == 1
+        output_lower = result.output.lower()
+        assert "campo" in output_lower or "editar" in output_lower or "--valor" in output_lower
+
+    def test_edit_nonexistent_id_exits_1(self, seeded_db):
+        """edit with an ID that does not exist exits 1."""
+        user_id, db_path = seeded_db
+
+        result = RUNNER.invoke(app, ["edit", "99999", "--valor", "100.00"])
+
+        assert result.exit_code == 1
+
+    def test_edit_nonexistent_id_shows_error(self, seeded_db):
+        """edit with a missing ID prints a 'not found' message."""
+        user_id, db_path = seeded_db
+
+        result = RUNNER.invoke(app, ["edit", "99999", "--valor", "100.00"])
+
+        assert result.exit_code == 1
+        output_lower = result.output.lower()
+        assert "não encontrada" in output_lower or "99999" in result.output
+
+    def test_edit_invalid_date_exits_1(self, seeded_db):
+        """edit --data with a non-ISO date string exits 1."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=100.0, data="2024-07-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--data", "01/07/2024"])
+
+        assert result.exit_code == 1
+
+    def test_edit_invalid_date_shows_error(self, seeded_db):
+        """edit with a bad date format prints an error mentioning the format."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=100.0, data="2024-07-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--data", "01/07/2024"])
+
+        assert result.exit_code == 1
+        output_lower = result.output.lower()
+        assert "data" in output_lower or "inválid" in output_lower
+
+    def test_edit_negative_valor_exits_1(self, seeded_db):
+        """edit --valor with a negative number exits 1."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-08-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "-100.00"])
+
+        assert result.exit_code == 1
+
+    def test_edit_negative_valor_shows_error(self, seeded_db):
+        """edit --valor with a negative number prints an error about positive values."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-08-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "-100.00"])
+
+        assert result.exit_code == 1
+        output_lower = result.output.lower()
+        assert "positivo" in output_lower or "valor" in output_lower
+
+    def test_edit_zero_valor_exits_1(self, seeded_db):
+        """edit --valor 0 exits 1 because zero is not a positive amount."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=500.0, data="2024-08-10",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "0"])
+
+        assert result.exit_code == 1
+
+    def test_edit_unknown_categoria_exits_1(self, seeded_db):
+        """edit --categoria with an unknown name exits 1."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=400.0, data="2024-09-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--categoria", "CategoriaFantasma"])
+
+        assert result.exit_code == 1
+
+    def test_edit_unknown_categoria_shows_error(self, seeded_db):
+        """edit with an unknown category name prints a 'not found' error."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=400.0, data="2024-09-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--categoria", "CategoriaFantasma"])
+
+        assert result.exit_code == 1
+        output_lower = result.output.lower()
+        assert "não encontrada" in output_lower or "categoria" in output_lower
+
+    def test_edit_categoria_type_mismatch_exits_1(self, seeded_db):
+        """edit --categoria with a category whose type differs from the transaction exits 1."""
+        user_id, db_path = seeded_db
+        # Transaction is a receita; _DESPESA_CAT is despesa — incompatible
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=600.0, data="2024-10-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--categoria", _DESPESA_CAT])
+
+        assert result.exit_code == 1
+
+    def test_edit_categoria_type_mismatch_shows_error(self, seeded_db):
+        """Type-mismatched category edit prints an informative incompatibility error."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
+            valor=600.0, data="2024-10-01",
+        )
+
+        result = RUNNER.invoke(app, ["edit", str(tx_id), "--categoria", _DESPESA_CAT])
+
+        assert result.exit_code == 1
+        output_lower = result.output.lower()
+        assert "incompatível" in output_lower or "tipo" in output_lower
+
+    def test_edit_does_not_change_unrelated_fields(self, seeded_db):
+        """Editing only --valor leaves date, category, and description unchanged."""
+        user_id, db_path = seeded_db
+        tx_id = _insert_transaction(
+            db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
+            valor=300.0, data="2024-11-05", descricao="Original",
+        )
+
+        RUNNER.invoke(app, ["edit", str(tx_id), "--valor", "450.00"])
+
+        row = _fetch_transaction_row(db_path, user_id, tx_id)
+        assert row["amount"] == 450.00
+        # Other fields must remain intact
+        assert row["date"] == "2024-11-05"
+        assert row["description"] == "Original"
+        assert row["category_name"].lower() == _DESPESA_CAT.lower()

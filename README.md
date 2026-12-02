@@ -157,6 +157,34 @@ finctl delete 42
 finctl delete 42 --force   # Pula a confirmação
 ```
 
+**Editar uma transação:**
+
+```bash
+# Atualizar apenas o valor
+finctl edit 42 --valor 1800.00
+
+# Atualizar apenas a categoria
+finctl edit 42 --categoria "Freelance"
+
+# Atualizar apenas a descrição
+finctl edit 42 --desc "Projeto Y"
+
+# Atualizar apenas a data
+finctl edit 42 --data 2024-06-20
+
+# Atualizar vários campos de uma vez
+finctl edit 42 --valor 2500.00 --categoria "Freelance" --desc "Projeto Z" --data 2024-06-25
+```
+
+Informe apenas os campos que deseja alterar. Ao menos uma opção deve ser fornecida.
+
+| Opção | Descrição |
+|---|---|
+| `--valor`, `-v` | Novo valor da transação (deve ser positivo) |
+| `--categoria`, `-c` | Nova categoria (deve ser compatível com o tipo da transação) |
+| `--desc`, `-d` | Nova descrição |
+| `--data` | Nova data no formato `AAAA-MM-DD` |
+
 ---
 
 ### Relatórios
@@ -282,4 +310,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **0.4.0**
+Versão atual: **0.5.0**
