@@ -189,41 +189,35 @@ Informe apenas os campos que deseja alterar. Ao menos uma opção deve ser forne
 
 ### Relatórios
 
-**Relatório mensal:**
-
 ```bash
-# Mês e ano atuais
-finctl report mes
-
-# Mês e ano específicos
-finctl report mes --mes 6 --ano 2024
+finctl report                        # mês atual
+finctl report --mes 12               # dezembro do ano atual
+finctl report --mes 12 --ano 2026    # dezembro de 2026
+finctl report --ano 2026             # resumo anual de 2026
+finctl report --categorias           # breakdown por categoria (mês atual)
+finctl report --mes 12 --categorias  # categorias de dezembro
 ```
 
-Exibe receitas, despesas, saldo e breakdown por categoria com percentuais.
+| Opção | Descrição |
+|---|---|
+| `--mes`, `-m` | Mês (1-12). Padrão: mês atual |
+| `--ano`, `-a` | Ano. Sem `--mes` exibe relatório anual |
+| `--categorias`, `-c` | Exibir breakdown por categoria |
 
-**Relatório anual:**
+---
 
-```bash
-# Ano atual
-finctl report ano
-
-# Ano específico
-finctl report ano --ano 2023
-```
-
-Exibe um resumo mês a mês com receitas, despesas e saldo, incluindo o total do ano.
-
-**Relatório por categoria:**
+### Saldo
 
 ```bash
-# Mês e ano atuais
-finctl report categorias
-
-# Mês e ano específicos
-finctl report categorias --mes 6 --ano 2024
+finctl balance                        # saldo acumulado de todos os tempos
+finctl balance --ano 2026             # saldo do ano
+finctl balance --ano 2026 --detalhe   # saldo do ano com breakdown mês a mês
 ```
 
-Exibe gastos e receitas por categoria com barra visual de percentual e percentual do total.
+| Opção | Descrição |
+|---|---|
+| `--ano`, `-a` | Filtrar por ano. Padrão: todos os tempos |
+| `--detalhe`, `-d` | Exibir breakdown mês a mês (requer `--ano`) |
 
 ---
 
@@ -310,4 +304,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **0.5.0**
+Versão atual: **0.6.0**
