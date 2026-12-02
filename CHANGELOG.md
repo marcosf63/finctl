@@ -7,6 +7,13 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [1.6.0] - 2026-12-02
+
+### Corrigido
+- Destino da skill padronizado para `finctl/SKILL.md` em todos os agentes nos scripts `install.sh` e `install.ps1` (antes apenas Claude Code usava o formato de diretório)
+
+---
+
 ## [1.5.0] - 2026-12-02
 
 ### Alterado
@@ -154,6 +161,7 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Banco de dados SQLite local em `~/.finctl/data.db`
 - Valores formatados em Real brasileiro (R$ 1.234,56)
 
+[1.6.0]: https://github.com/marcosf63/finctl/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/marcosf63/finctl/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/marcosf63/finctl/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/marcosf63/finctl/compare/v1.2.0...v1.3.0
