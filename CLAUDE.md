@@ -68,6 +68,21 @@ Todos os testes usam o mesmo padrão de isolamento:
 
 Testes de autenticação (`test_auth.py`) **não** fazem patch de `require_session` — exercem o fluxo real de bcrypt + arquivo de sessão.
 
+## Scripts de instalação
+
+`scripts/install.sh` (Linux/macOS) e `scripts/install.ps1` (Windows) — instalam uv, finctl como uv tool e a skill nos agentes de IA selecionados pelo usuário. Ao adicionar novos agentes suportados ou alterar caminhos de skill, atualizar **ambos** os scripts.
+
+Agentes suportados (opção numérica → destino):
+| # | Agente | Destino (Linux/macOS) |
+|---|---|---|
+| 1 | Claude Code | `~/.claude/skills/finctl.md` |
+| 2 | Cursor | `~/.cursor/rules/finctl.mdc` |
+| 3 | Windsurf | `~/.windsurf/memories/finctl.md` |
+| 4 | GitHub Copilot | `~/.github/copilot-instructions.md` |
+| 5 | Continue.dev | `~/.continue/prompts/finctl.prompt` |
+| 6 | Aider | `~/.aider/prompts/finctl.md` |
+| 7 | OpenHands/Codex | `~/.openai/skills/finctl.md` |
+
 ## Skill para agentes de IA
 
 `skill/finctl.md` — instrui agentes de IA a operar o `finctl` via CLI. Cobre autenticação, categorias, transações, saldo, relatórios, export/import e diretrizes de comportamento (ex: sempre usar `--force` no delete, formato de datas, separador decimal).
