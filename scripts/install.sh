@@ -71,12 +71,12 @@ install_skill() {
 agents_menu() {
     ask "Selecione os agentes de IA para instalar a skill do finctl:"
     echo "  1) Claude Code        (~/.claude/skills/finctl/SKILL.md)"
-    echo "  2) Cursor             (~/.cursor/rules/finctl.mdc)"
-    echo "  3) Windsurf           (~/.windsurf/memories/finctl.md)"
-    echo "  4) GitHub Copilot     (~/.github/copilot-instructions.md)"
-    echo "  5) Continue.dev       (~/.continue/prompts/finctl.prompt)"
-    echo "  6) Aider              (~/.aider/prompts/finctl.md)"
-    echo "  7) OpenHands/Codex    (~/.openai/skills/finctl.md)"
+    echo "  2) Cursor             (~/.cursor/rules/finctl/SKILL.md)"
+    echo "  3) Windsurf           (~/.windsurf/memories/finctl/SKILL.md)"
+    echo "  4) GitHub Copilot     (~/.github/copilot-instructions/finctl/SKILL.md)"
+    echo "  5) Continue.dev       (~/.continue/prompts/finctl/SKILL.md)"
+    echo "  6) Aider              (~/.aider/prompts/finctl/SKILL.md)"
+    echo "  7) OpenHands/Codex    (~/.openai/skills/finctl/SKILL.md)"
     echo "  8) Caminho customizado"
     echo "  9) Todos os acima"
     echo "  0) Pular"
@@ -85,13 +85,13 @@ agents_menu() {
 
     for choice in $choices; do
         case "$choice" in
-            1) install_skill "$HOME/.claude/skills/finctl/SKILL.md"         "Claude Code"     ;;
-            2) install_skill "$HOME/.cursor/rules/finctl.mdc"              "Cursor"          ;;
-            3) install_skill "$HOME/.windsurf/memories/finctl.md"          "Windsurf"        ;;
-            4) install_skill "$HOME/.github/copilot-instructions.md"       "GitHub Copilot"  ;;
-            5) install_skill "$HOME/.continue/prompts/finctl.prompt"       "Continue.dev"    ;;
-            6) install_skill "$HOME/.aider/prompts/finctl.md"              "Aider"           ;;
-            7) install_skill "$HOME/.openai/skills/finctl.md"              "OpenHands/Codex" ;;
+            1) install_skill "$HOME/.claude/skills/finctl/SKILL.md"              "Claude Code"     ;;
+            2) install_skill "$HOME/.cursor/rules/finctl/SKILL.md"             "Cursor"          ;;
+            3) install_skill "$HOME/.windsurf/memories/finctl/SKILL.md"        "Windsurf"        ;;
+            4) install_skill "$HOME/.github/copilot-instructions/finctl/SKILL.md" "GitHub Copilot"  ;;
+            5) install_skill "$HOME/.continue/prompts/finctl/SKILL.md"         "Continue.dev"    ;;
+            6) install_skill "$HOME/.aider/prompts/finctl/SKILL.md"            "Aider"           ;;
+            7) install_skill "$HOME/.openai/skills/finctl/SKILL.md"            "OpenHands/Codex" ;;
             8)
                 read -rp "  Caminho completo para a skill: " custom_path
                 if [[ -n "$custom_path" ]]; then
@@ -101,13 +101,13 @@ agents_menu() {
                 fi
                 ;;
             9)
-                install_skill "$HOME/.claude/skills/finctl/SKILL.md"         "Claude Code"
-                install_skill "$HOME/.cursor/rules/finctl.mdc"              "Cursor"
-                install_skill "$HOME/.windsurf/memories/finctl.md"          "Windsurf"
-                install_skill "$HOME/.github/copilot-instructions.md"       "GitHub Copilot"
-                install_skill "$HOME/.continue/prompts/finctl.prompt"       "Continue.dev"
-                install_skill "$HOME/.aider/prompts/finctl.md"              "Aider"
-                install_skill "$HOME/.openai/skills/finctl.md"              "OpenHands/Codex"
+                install_skill "$HOME/.claude/skills/finctl/SKILL.md"              "Claude Code"
+                install_skill "$HOME/.cursor/rules/finctl/SKILL.md"             "Cursor"
+                install_skill "$HOME/.windsurf/memories/finctl/SKILL.md"        "Windsurf"
+                install_skill "$HOME/.github/copilot-instructions/finctl/SKILL.md" "GitHub Copilot"
+                install_skill "$HOME/.continue/prompts/finctl/SKILL.md"         "Continue.dev"
+                install_skill "$HOME/.aider/prompts/finctl/SKILL.md"            "Aider"
+                install_skill "$HOME/.openai/skills/finctl/SKILL.md"            "OpenHands/Codex"
                 ;;
             0) warn "Instalação da skill ignorada." ;;
             *) err "Opção inválida: $choice" ;;

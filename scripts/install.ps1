@@ -70,12 +70,12 @@ function Select-Agents {
 
     Write-Host "`nSelecione os agentes de IA para instalar a skill do finctl:" -ForegroundColor White
     Write-Host "  1) Claude Code        ($home\.claude\skills\finctl\SKILL.md)"
-    Write-Host "  2) Cursor             ($home\.cursor\rules\finctl.mdc)"
-    Write-Host "  3) Windsurf           ($home\.windsurf\memories\finctl.md)"
-    Write-Host "  4) GitHub Copilot     ($home\.github\copilot-instructions.md)"
-    Write-Host "  5) Continue.dev       ($home\.continue\prompts\finctl.prompt)"
-    Write-Host "  6) Aider              ($home\.aider\prompts\finctl.md)"
-    Write-Host "  7) OpenHands/Codex    ($home\.openai\skills\finctl.md)"
+    Write-Host "  2) Cursor             ($home\.cursor\rules\finctl\SKILL.md)"
+    Write-Host "  3) Windsurf           ($home\.windsurf\memories\finctl\SKILL.md)"
+    Write-Host "  4) GitHub Copilot     ($home\.github\copilot-instructions\finctl\SKILL.md)"
+    Write-Host "  5) Continue.dev       ($home\.continue\prompts\finctl\SKILL.md)"
+    Write-Host "  6) Aider              ($home\.aider\prompts\finctl\SKILL.md)"
+    Write-Host "  7) OpenHands/Codex    ($home\.openai\skills\finctl\SKILL.md)"
     Write-Host "  8) Caminho customizado"
     Write-Host "  9) Todos os acima"
     Write-Host "  0) Pular"
@@ -86,13 +86,13 @@ function Select-Agents {
 
     foreach ($choice in $choices) {
         switch ($choice) {
-            "1" { Install-Skill "$home\.claude\skills\finctl\SKILL.md"            "Claude Code"     }
-            "2" { Install-Skill "$home\.cursor\rules\finctl.mdc"            "Cursor"          }
-            "3" { Install-Skill "$home\.windsurf\memories\finctl.md"        "Windsurf"        }
-            "4" { Install-Skill "$home\.github\copilot-instructions.md"     "GitHub Copilot"  }
-            "5" { Install-Skill "$home\.continue\prompts\finctl.prompt"     "Continue.dev"    }
-            "6" { Install-Skill "$home\.aider\prompts\finctl.md"            "Aider"           }
-            "7" { Install-Skill "$home\.openai\skills\finctl.md"            "OpenHands/Codex" }
+            "1" { Install-Skill "$home\.claude\skills\finctl\SKILL.md"                    "Claude Code"     }
+            "2" { Install-Skill "$home\.cursor\rules\finctl\SKILL.md"                  "Cursor"          }
+            "3" { Install-Skill "$home\.windsurf\memories\finctl\SKILL.md"             "Windsurf"        }
+            "4" { Install-Skill "$home\.github\copilot-instructions\finctl\SKILL.md"   "GitHub Copilot"  }
+            "5" { Install-Skill "$home\.continue\prompts\finctl\SKILL.md"              "Continue.dev"    }
+            "6" { Install-Skill "$home\.aider\prompts\finctl\SKILL.md"                 "Aider"           }
+            "7" { Install-Skill "$home\.openai\skills\finctl\SKILL.md"                 "OpenHands/Codex" }
             "8" {
                 $customPath = Read-Host "  Caminho completo para a skill"
                 if ($customPath) {
@@ -102,13 +102,13 @@ function Select-Agents {
                 }
             }
             "9" {
-                Install-Skill "$home\.claude\skills\finctl\SKILL.md"            "Claude Code"
-                Install-Skill "$home\.cursor\rules\finctl.mdc"            "Cursor"
-                Install-Skill "$home\.windsurf\memories\finctl.md"        "Windsurf"
-                Install-Skill "$home\.github\copilot-instructions.md"     "GitHub Copilot"
-                Install-Skill "$home\.continue\prompts\finctl.prompt"     "Continue.dev"
-                Install-Skill "$home\.aider\prompts\finctl.md"            "Aider"
-                Install-Skill "$home\.openai\skills\finctl.md"            "OpenHands/Codex"
+                Install-Skill "$home\.claude\skills\finctl\SKILL.md"                    "Claude Code"
+                Install-Skill "$home\.cursor\rules\finctl\SKILL.md"                  "Cursor"
+                Install-Skill "$home\.windsurf\memories\finctl\SKILL.md"             "Windsurf"
+                Install-Skill "$home\.github\copilot-instructions\finctl\SKILL.md"   "GitHub Copilot"
+                Install-Skill "$home\.continue\prompts\finctl\SKILL.md"              "Continue.dev"
+                Install-Skill "$home\.aider\prompts\finctl\SKILL.md"                 "Aider"
+                Install-Skill "$home\.openai\skills\finctl\SKILL.md"                 "OpenHands/Codex"
             }
             "0" { Warn "Instalacao da skill ignorada." }
             default { Err "Opcao invalida: $choice" }
