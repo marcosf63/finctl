@@ -351,3 +351,28 @@ def yearly_monthly_totals(user_id: int, year: int) -> list[sqlite3.Row]:
             """,
             (user_id, year),
         ).fetchall()
+
+
+def balance_totals(
+    user_id: int,
+    year: Optional[int] = None,
+) -> dict[str, float]:
+    """Return {'receita': X, 'despesa': Y} totals, optionally filtered by year."""
+    query = """
+        SELECT type, COALESCE(SUM(amount), 0) AS total
+        FROM transactions
+        WHERE user_id = ?
+    """
+    params: list = [user_id]
+
+    if year is not None:
+        query += " AND CAST(strftime('%Y', date) AS INTEGER) = ?"
+        params.append(year)
+
+    query += " GROUP BY type"
+
+    result = {"receita": 0.0, "despesa": 0.0}
+    with db() as conn:
+        for row in conn.execute(query, params).fetchall():
+            result[row["type"]] = row["total"]
+    return result

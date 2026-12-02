@@ -15,7 +15,7 @@ import typer
 from rich.console import Console
 
 from finctl import __version__
-from finctl.commands import auth_cmd, category, export, import_cmd, report, transaction
+from finctl.commands import auth_cmd, balance, category, export, import_cmd, report, transaction
 from finctl.database import init_db
 
 app = typer.Typer(
@@ -125,6 +125,12 @@ app.add_typer(
     report.app,
     name="report",
     help="📊 Gerar relatórios financeiros.",
+)
+
+app.add_typer(
+    balance.app,
+    name="balance",
+    help="💳 Exibir saldo atual (receitas − despesas).",
 )
 
 # ---------------------------------------------------------------------------
