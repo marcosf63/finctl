@@ -85,7 +85,7 @@ Agentes suportados (opção numérica → destino):
 
 ## Skill para agentes de IA
 
-`skill/finctl.md` — instrui agentes de IA a operar o `finctl` via CLI. Cobre autenticação, categorias, transações, saldo, relatórios, export/import e diretrizes de comportamento (ex: sempre usar `--force` no delete, formato de datas, separador decimal).
+`skill/finctl/SKILL.md` — instrui agentes de IA a operar o `finctl` via CLI. Cobre autenticação, categorias, transações, saldo, relatórios, export/import e diretrizes de comportamento (ex: sempre usar `--force` no delete, formato de datas, separador decimal).
 
 Ao adicionar ou alterar comandos, atualizar também `skill/finctl.md`.
 

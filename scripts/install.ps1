@@ -4,7 +4,7 @@
 $ErrorActionPreference = "Stop"
 
 $ScriptDir  = Split-Path -Parent $MyInvocation.MyCommand.Path
-$SkillSrc   = Join-Path $ScriptDir "..\skill\finctl.md"
+$SkillSrc   = Join-Path $ScriptDir "..\skill\finctl\SKILL.md"
 $RepoUrl    = "git+https://github.com/marcosf63/finctl.git"
 
 # ---------------------------------------------------------------------------

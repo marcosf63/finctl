@@ -303,7 +303,7 @@ Linhas com erro (categoria inexistente, data inválida, valor negativo etc.) sã
 
 ### Skill para agentes de IA
 
-O arquivo [`skill/finctl.md`](skill/finctl.md) descreve todos os comandos, regras de uso e diretrizes para que um agente de IA opere o `finctl` via CLI de forma autônoma e segura.
+O arquivo [`skill/finctl/SKILL.md`](skill/finctl/SKILL.md) descreve todos os comandos, regras de uso e diretrizes para que um agente de IA opere o `finctl` via CLI de forma autônoma e segura.
 
 ---
 

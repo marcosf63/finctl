@@ -3,7 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL_SRC="$SCRIPT_DIR/../skill/finctl.md"
+SKILL_SRC="$SCRIPT_DIR/../skill/finctl/SKILL.md"
 REPO_URL="git+https://github.com/marcosf63/finctl.git"
 
 # ---------------------------------------------------------------------------
