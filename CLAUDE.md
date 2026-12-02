@@ -60,6 +60,15 @@ Todos os testes usam o mesmo padrão de isolamento:
 
 Testes de autenticação (`test_auth.py`) **não** fazem patch de `require_session` — exercem o fluxo real de bcrypt + arquivo de sessão.
 
+## Documentation Upkeep
+
+A cada iteração que adicione, remova ou altere funcionalidades:
+
+- **`README.md`** — atualizar a seção correspondente (novo comando, opção alterada, etc.)
+- **`CHANGELOG.md`** — registrar as mudanças sob a versão correta no topo do arquivo, seguindo o formato `### Adicionado / Alterado / Removido / Corrigido`
+
+Ao versionar (`pyproject.toml`), atualizar também a versão exibida no `README.md` e adicionar a entrada da nova versão no `CHANGELOG.md`.
+
 ## Conventions
 
 - Formatação de valores monetários: `_fmt_brl()` definida localmente em cada módulo de comando (não há utilitário centralizado).
