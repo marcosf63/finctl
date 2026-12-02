@@ -1,0 +1,233 @@
+# finctl
+
+CLI para controle de finanças pessoais no terminal. Gerencie receitas, despesas, categorias e visualize relatórios detalhados direto da linha de comando.
+
+## Funcionalidades
+
+- Registro e autenticação de usuários com senha criptografada (bcrypt)
+- Gerenciamento de categorias personalizadas (receita e despesa)
+- Categorias padrão pré-configuradas para cada novo usuário
+- Adicionar receitas e despesas com categoria, descrição e data
+- Listagem de transações com filtros por mês, ano, tipo e categoria
+- Relatório mensal com breakdown por categoria e percentuais
+- Relatório anual com resumo mês a mês
+- Relatório por categoria com barra visual de percentual
+- Valores formatados em Real brasileiro (R$)
+- Interface rica no terminal com tabelas e painéis coloridos (Rich)
+
+## Stack Tecnológica
+
+| Tecnologia | Uso |
+|---|---|
+| **Python 3.11+** | Linguagem base |
+| **Typer** | Framework CLI |
+| **Rich** | Tabelas, painéis e formatação no terminal |
+| **SQLite** | Banco de dados local |
+| **bcrypt** | Hash de senhas |
+| **Pydantic** | Validação de dados |
+
+## Pré-requisitos
+
+- Python 3.11 ou superior
+- [uv](https://docs.astral.sh/uv/) instalado
+
+## Instalação
+
+```bash
+# Clone o repositório
+git clone https://github.com/marcosf63/finctl.git
+cd finctl
+
+# Crie o ambiente virtual e instale as dependências
+uv venv
+source .venv/bin/activate   # Linux/macOS
+# .venv\Scripts\activate    # Windows
+
+# Instale o projeto em modo editável
+uv pip install -e .
+
+# Verifique a instalação
+finctl --help
+```
+
+## Uso
+
+### Autenticação
+
+Antes de usar qualquer comando, é necessário registrar um usuário e fazer login.
+
+**Registrar um novo usuário:**
+
+```bash
+finctl register
+```
+
+O comando solicita nome de usuário, senha e confirmação de senha de forma interativa.
+
+**Fazer login:**
+
+```bash
+finctl login
+```
+
+Solicita nome de usuário e senha. A sessão fica ativa até que o logout seja executado.
+
+**Encerrar a sessão:**
+
+```bash
+finctl logout
+```
+
+> Os comandos de autenticação também estão disponíveis via `finctl auth register`, `finctl auth login` e `finctl auth logout`.
+
+---
+
+### Categorias
+
+**Listar categorias:**
+
+```bash
+finctl category list
+```
+
+**Adicionar uma nova categoria:**
+
+```bash
+finctl category add "Investimentos" receita
+finctl category add "Assinaturas" despesa
+```
+
+O primeiro argumento é o nome da categoria e o segundo é o tipo (`receita` ou `despesa`).
+
+---
+
+### Transações
+
+**Adicionar uma receita:**
+
+```bash
+finctl add receita 5000.00 "Salário"
+finctl add receita 1200.00 "Freelance" --desc "Projeto X" --data 2024-03-15
+```
+
+**Adicionar uma despesa:**
+
+```bash
+finctl add despesa 850.00 "Moradia"
+finctl add despesa 42.90 "Alimentação" --desc "Supermercado" --data 2024-03-10
+```
+
+| Argumento/Opção | Descrição |
+|---|---|
+| `valor` | Valor da transação (ex: `1500.00`) |
+| `categoria` | Nome da categoria existente |
+| `--desc`, `-d` | Descrição opcional da transação |
+| `--data` | Data no formato `AAAA-MM-DD` (padrão: hoje) |
+
+**Listar transações:**
+
+```bash
+# Listar todas
+finctl list
+
+# Filtrar por mês e ano
+finctl list --mes 3 --ano 2024
+
+# Filtrar por tipo
+finctl list --tipo receita
+
+# Filtrar por categoria
+finctl list --categoria "Alimentação"
+
+# Combinar filtros
+finctl list --mes 3 --ano 2024 --tipo despesa --categoria "Moradia"
+```
+
+| Opção | Descrição |
+|---|---|
+| `--mes`, `-m` | Filtrar pelo mês (1-12) |
+| `--ano`, `-a` | Filtrar pelo ano |
+| `--tipo`, `-t` | Filtrar por tipo: `receita` ou `despesa` |
+| `--categoria`, `-c` | Filtrar por nome de categoria |
+
+**Remover uma transação:**
+
+```bash
+finctl delete 42
+finctl delete 42 --force   # Pula a confirmação
+```
+
+---
+
+### Relatórios
+
+**Relatório mensal:**
+
+```bash
+# Mês e ano atuais
+finctl report mes
+
+# Mês e ano específicos
+finctl report mes --mes 6 --ano 2024
+```
+
+Exibe receitas, despesas, saldo e breakdown por categoria com percentuais.
+
+**Relatório anual:**
+
+```bash
+# Ano atual
+finctl report ano
+
+# Ano específico
+finctl report ano --ano 2023
+```
+
+Exibe um resumo mês a mês com receitas, despesas e saldo, incluindo o total do ano.
+
+**Relatório por categoria:**
+
+```bash
+# Mês e ano atuais
+finctl report categorias
+
+# Mês e ano específicos
+finctl report categorias --mes 6 --ano 2024
+```
+
+Exibe gastos e receitas por categoria com barra visual de percentual e percentual do total.
+
+---
+
+## Armazenamento de Dados
+
+Todos os dados são armazenados localmente no diretório `~/.finctl/`:
+
+```
+~/.finctl/
+  data.db       # Banco de dados SQLite
+  session.json  # Sessão do usuário autenticado
+```
+
+## Categorias Padrão
+
+Ao registrar um novo usuário, as seguintes categorias são criadas automaticamente:
+
+| Categoria | Tipo |
+|---|---|
+| Salário | receita |
+| Freelance | receita |
+| Alimentação | despesa |
+| Moradia | despesa |
+| Transporte | despesa |
+| Saúde | despesa |
+| Lazer | despesa |
+| Educação | despesa |
+
+## Versão
+
+```bash
+finctl --version
+```
+
+Versão atual: **0.1.0**
