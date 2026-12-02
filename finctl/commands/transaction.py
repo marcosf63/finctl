@@ -17,6 +17,7 @@ from finctl.database import (
     get_category_by_name,
     get_transaction_by_id,
     list_transactions,
+    update_transaction,
 )
 from finctl.models import TransactionCreate
 
@@ -308,3 +309,100 @@ def cmd_delete(
     else:
         console.print(f"[bold red]Não foi possível remover a transação #{id_}.[/bold red]")
         raise typer.Exit(1)
+
+
+# ---------------------------------------------------------------------------
+# finctl edit
+# ---------------------------------------------------------------------------
+
+
+@app.command("edit")
+def cmd_edit(
+    id_: Annotated[int, typer.Argument(metavar="ID", help="ID da transação a editar.")],
+    valor: Annotated[
+        Optional[float],
+        typer.Option("--valor", "-v", help="Novo valor."),
+    ] = None,
+    categoria: Annotated[
+        Optional[str],
+        typer.Option("--categoria", "-c", help="Nova categoria."),
+    ] = None,
+    desc: Annotated[
+        Optional[str],
+        typer.Option("--desc", "-d", help="Nova descrição."),
+    ] = None,
+    data: Annotated[
+        Optional[str],
+        typer.Option("--data", help="Nova data (AAAA-MM-DD)."),
+    ] = None,
+) -> None:
+    """Editar uma transação existente pelo ID.
+
+    Informe apenas os campos que deseja alterar.
+    """
+    session = require_session()
+
+    if all(v is None for v in (valor, categoria, desc, data)):
+        console.print(
+            "[bold red]Informe ao menos um campo para editar:[/bold red] "
+            "--valor, --categoria, --desc ou --data."
+        )
+        raise typer.Exit(1)
+
+    row = get_transaction_by_id(session.user_id, id_)
+    if row is None:
+        console.print(f"[bold red]Transação #{id_} não encontrada.[/bold red]")
+        raise typer.Exit(1)
+
+    # Validate date
+    if data is not None:
+        try:
+            Date.fromisoformat(data)
+        except ValueError:
+            console.print(
+                f"[bold red]Data inválida:[/bold red] '{data}'. Use o formato AAAA-MM-DD."
+            )
+            raise typer.Exit(1)
+
+    # Validate valor
+    if valor is not None and valor <= 0:
+        console.print("[bold red]O valor deve ser positivo.[/bold red]")
+        raise typer.Exit(1)
+
+    # Resolve new category (must match the transaction type)
+    new_category_id: Optional[int] = None
+    if categoria is not None:
+        cat_row = get_category_by_name(session.user_id, categoria)
+        if cat_row is None:
+            console.print(
+                f"[bold red]Categoria não encontrada:[/bold red] '{categoria}'."
+            )
+            raise typer.Exit(1)
+        if cat_row["type"] != row["type"]:
+            console.print(
+                f"[bold red]Tipo incompatível:[/bold red] A categoria "
+                f"[bold]{cat_row['name']}[/bold] é do tipo [bold]{cat_row['type']}[/bold], "
+                f"mas a transação é do tipo [bold]{row['type']}[/bold]."
+            )
+            raise typer.Exit(1)
+        new_category_id = cat_row["id"]
+
+    update_transaction(
+        user_id=session.user_id,
+        transaction_id=id_,
+        amount=valor,
+        category_id=new_category_id,
+        description=desc,
+        date=data,
+    )
+
+    # Show updated row
+    updated = get_transaction_by_id(session.user_id, id_)
+    icon = "💰" if updated["type"] == "receita" else "💸"
+    color = "green" if updated["type"] == "receita" else "red"
+    console.print(
+        f"{icon} Transação [bold]#{id_}[/bold] atualizada: "
+        f"[{color}]{_fmt_brl(updated['amount'])}[/{color}] "
+        f"[bold]{updated['category_name']}[/bold] {updated['date']}"
+        + (f" — {updated['description']}" if updated["description"] else "")
+    )

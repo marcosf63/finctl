@@ -244,6 +244,43 @@ def get_transaction_by_id(user_id: int, transaction_id: int) -> Optional[sqlite3
         ).fetchone()
 
 
+def update_transaction(
+    user_id: int,
+    transaction_id: int,
+    amount: Optional[float] = None,
+    category_id: Optional[int] = None,
+    description: Optional[str] = None,
+    date: Optional[str] = None,
+) -> bool:
+    """Update fields of an existing transaction. Returns True if a row was updated."""
+    fields: list[str] = []
+    params: list = []
+
+    if amount is not None:
+        fields.append("amount = ?")
+        params.append(amount)
+    if category_id is not None:
+        fields.append("category_id = ?")
+        params.append(category_id)
+    if description is not None:
+        fields.append("description = ?")
+        params.append(description)
+    if date is not None:
+        fields.append("date = ?")
+        params.append(date)
+
+    if not fields:
+        return False
+
+    params.extend([user_id, transaction_id])
+    with db() as conn:
+        cur = conn.execute(
+            f"UPDATE transactions SET {', '.join(fields)} WHERE user_id = ? AND id = ?",
+            params,
+        )
+        return cur.rowcount > 0
+
+
 def delete_transaction(user_id: int, transaction_id: int) -> bool:
     """Delete a transaction. Returns True if a row was deleted."""
     with db() as conn:

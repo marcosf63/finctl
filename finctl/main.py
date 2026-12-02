@@ -113,6 +113,10 @@ app.command("delete", help="Remover uma transação pelo ID.")(
     transaction.cmd_delete
 )
 
+app.command("edit", help="✏️  Editar uma transação existente.")(
+    transaction.cmd_edit
+)
+
 # ---------------------------------------------------------------------------
 # Report commands: finctl report mes / ano / categorias
 # ---------------------------------------------------------------------------
