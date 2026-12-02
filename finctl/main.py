@@ -118,13 +118,11 @@ app.command("edit", help="✏️  Editar uma transação existente.")(
 )
 
 # ---------------------------------------------------------------------------
-# Report commands: finctl report mes / ano / categorias
+# Report command: finctl report [--mes] [--ano] [--categorias]
 # ---------------------------------------------------------------------------
 
-app.add_typer(
-    report.app,
-    name="report",
-    help="📊 Gerar relatórios financeiros.",
+app.command("report", help="📊 Gerar relatório financeiro.")(
+    report.cmd_report
 )
 
 app.add_typer(

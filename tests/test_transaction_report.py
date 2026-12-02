@@ -613,7 +613,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=3000.0, data="2024-05-10")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "5", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "5", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert "3.000,00" in result.output
@@ -625,7 +625,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=750.0, data="2024-05-15")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "5", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "5", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert "750,00" in result.output
@@ -639,7 +639,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=500.0, data="2024-05-10")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "5", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "5", "--ano", "2024"])
 
         assert result.exit_code == 0
         # Saldo = 2000 - 500 = 1500
@@ -654,7 +654,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=300.0, data="2024-06-10")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "6", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "6", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert _RECEITA_CAT in result.output
@@ -667,7 +667,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=1000.0, data="2024-08-01")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "8", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "8", "--ano", "2024"])
 
         assert result.exit_code == 0
         # August in Portuguese is "Agosto"
@@ -683,7 +683,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=1000.0, data="2024-07-05")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "7", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "7", "--ano", "2024"])
 
         assert result.exit_code == 0
         # Positive saldo = 4000; also check for the upward chart icon in raw output
@@ -693,7 +693,7 @@ class TestReportMes:
         """report mes with no transactions in the period shows an empty message."""
         user_id, db_path = seeded_db
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "1", "--ano", "2000"])
+        result = RUNNER.invoke(app, ["report", "--mes", "1", "--ano", "2000"])
 
         assert result.exit_code == 0
         output_lower = result.output.lower()
@@ -712,7 +712,7 @@ class TestReportMes:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT2,
                             valor=100.0, data="2024-09-15")
 
-        result = RUNNER.invoke(app, ["report", "mes", "--mes", "9", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--mes", "9", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert _RECEITA_CAT in result.output
@@ -738,7 +738,7 @@ class TestReportAno:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=200.0, data="2024-03-15")
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2024"])
 
         assert result.exit_code == 0
         # January and March in Portuguese
@@ -752,7 +752,7 @@ class TestReportAno:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=1500.0, data="2024-02-01")
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert "TOTAL" in result.output
@@ -764,7 +764,7 @@ class TestReportAno:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=1000.0, data="2024-06-01")
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert "2024" in result.output
@@ -773,7 +773,7 @@ class TestReportAno:
         """report ano with no transactions shows an empty-year message."""
         user_id, db_path = seeded_db
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2000"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2000"])
 
         assert result.exit_code == 0
         output_lower = result.output.lower()
@@ -788,7 +788,7 @@ class TestReportAno:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=2000.0, data="2024-06-10")
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2024"])
 
         assert result.exit_code == 0
         # Yearly total should be 3000
@@ -803,7 +803,7 @@ class TestReportAno:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=700.0, data="2024-09-20")
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2024"])
 
         assert result.exit_code == 0
         # Yearly despesa total = 1000
@@ -818,7 +818,7 @@ class TestReportAno:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=1500.0, data="2024-01-01")
 
-        result = RUNNER.invoke(app, ["report", "ano", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--ano", "2024"])
 
         assert result.exit_code == 0
         # Only 2024 data: 1500; 999 must not appear in totals
@@ -843,7 +843,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=250.0, data="2024-04-05")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "4", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "4", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert _RECEITA_CAT in result.output
@@ -856,7 +856,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=1200.0, data="2024-04-01")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "4", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "4", "--ano", "2024"])
 
         assert result.exit_code == 0
         assert "1.200,00" in result.output
@@ -870,7 +870,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=500.0, data="2024-04-10")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "4", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "4", "--ano", "2024"])
 
         assert result.exit_code == 0
         # 100% share when each category is the only one of its type
@@ -885,7 +885,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT,
                             valor=800.0, data="2024-10-10")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "10", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "10", "--ano", "2024"])
 
         assert result.exit_code == 0
         output_lower = result.output.lower()
@@ -897,7 +897,7 @@ class TestReportCategorias:
         """report categorias with no data shows a no-transactions message."""
         user_id, db_path = seeded_db
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "1", "--ano", "2000"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "1", "--ano", "2000"])
 
         assert result.exit_code == 0
         output_lower = result.output.lower()
@@ -910,7 +910,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="receita", categoria=_RECEITA_CAT,
                             valor=500.0, data="2024-11-01")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "11", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "11", "--ano", "2024"])
 
         assert result.exit_code == 0
         # November in Portuguese is "Novembro"
@@ -930,7 +930,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT2,
                             valor=150.0, data="2024-12-15")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "12", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "12", "--ano", "2024"])
 
         assert result.exit_code == 0
         for cat in (_RECEITA_CAT, _RECEITA_CAT2, _DESPESA_CAT, _DESPESA_CAT2):
@@ -946,7 +946,7 @@ class TestReportCategorias:
         _insert_transaction(db_path, user_id, tipo="despesa", categoria=_DESPESA_CAT2,
                             valor=400.0, data="2024-03-05")
 
-        result = RUNNER.invoke(app, ["report", "categorias", "--mes", "3", "--ano", "2024"])
+        result = RUNNER.invoke(app, ["report", "--categorias", "--mes", "3", "--ano", "2024"])
 
         assert result.exit_code == 0
         # 600/1000 = 60.0%, 400/1000 = 40.0%
