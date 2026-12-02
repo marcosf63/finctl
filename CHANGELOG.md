@@ -7,6 +7,16 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [1.2.0] - 2026-12-02
+
+### Adicionado
+- `scripts/install.sh` — instalador automático para Linux/macOS: instala uv, finctl como uv tool e a skill nos agentes de IA selecionados pelo usuário
+- `scripts/install.ps1` — instalador automático para Windows (PowerShell): mesma funcionalidade
+- Agentes suportados: Claude Code, Cursor, Windsurf, GitHub Copilot, Continue.dev, Aider, OpenHands/Codex e caminho customizado
+- README atualizado com instruções de instalação automática
+
+---
+
 ## [1.1.0] - 2026-12-02
 
 ### Adicionado
@@ -122,6 +132,7 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Banco de dados SQLite local em `~/.finctl/data.db`
 - Valores formatados em Real brasileiro (R$ 1.234,56)
 
+[1.2.0]: https://github.com/marcosf63/finctl/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/marcosf63/finctl/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/marcosf63/finctl/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/marcosf63/finctl/compare/v0.8.0...v0.9.0

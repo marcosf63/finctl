@@ -32,8 +32,33 @@ CLI para controle de finanças pessoais no terminal. Gerencie receitas, despesas
 
 ## Instalação
 
+### Instalador automático (recomendado)
+
+Instala o uv, o finctl e a skill nos agentes de IA em um único passo:
+
+**Linux/macOS:**
 ```bash
-# Instalar como uv tool (recomendado)
+bash <(curl -fsSL https://raw.githubusercontent.com/marcosf63/finctl/main/scripts/install.sh)
+```
+
+Ou clonando o repositório:
+```bash
+git clone https://github.com/marcosf63/finctl.git
+bash finctl/scripts/install.sh
+```
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/marcosf63/finctl.git
+powershell -ExecutionPolicy Bypass -File finctl\scripts\install.ps1
+```
+
+O instalador pergunta em quais agentes de IA instalar a skill (Claude Code, Cursor, Windsurf, GitHub Copilot, Continue.dev, Aider, OpenHands/Codex).
+
+### Instalação manual
+
+```bash
+# Instalar como uv tool
 uv tool install git+https://github.com/marcosf63/finctl.git
 
 # Verificar a instalação
@@ -313,4 +338,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **1.1.0**
+Versão atual: **1.2.0**
