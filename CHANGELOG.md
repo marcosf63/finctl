@@ -7,6 +7,13 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [0.8.0] - 2026-12-02
+
+### Adicionado
+- `CLAUDE.md` com guia de arquitetura, comandos de desenvolvimento, padrão de isolamento de testes e instrução de manutenção de README e CHANGELOG
+
+---
+
 ## [0.7.0] - 2026-12-02
 
 ### Adicionado
@@ -93,6 +100,7 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Banco de dados SQLite local em `~/.finctl/data.db`
 - Valores formatados em Real brasileiro (R$ 1.234,56)
 
+[0.8.0]: https://github.com/marcosf63/finctl/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/marcosf63/finctl/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/marcosf63/finctl/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/marcosf63/finctl/compare/v0.4.0...v0.5.0
