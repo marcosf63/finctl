@@ -70,7 +70,7 @@ install_skill() {
 # ---------------------------------------------------------------------------
 agents_menu() {
     ask "Selecione os agentes de IA para instalar a skill do finctl:"
-    echo "  1) Claude Code        (~/.claude/skills/finctl.md)"
+    echo "  1) Claude Code        (~/.claude/skills/finctl/SKILL.md)"
     echo "  2) Cursor             (~/.cursor/rules/finctl.mdc)"
     echo "  3) Windsurf           (~/.windsurf/memories/finctl.md)"
     echo "  4) GitHub Copilot     (~/.github/copilot-instructions.md)"
@@ -85,7 +85,7 @@ agents_menu() {
 
     for choice in $choices; do
         case "$choice" in
-            1) install_skill "$HOME/.claude/skills/finctl.md"              "Claude Code"     ;;
+            1) install_skill "$HOME/.claude/skills/finctl/SKILL.md"         "Claude Code"     ;;
             2) install_skill "$HOME/.cursor/rules/finctl.mdc"              "Cursor"          ;;
             3) install_skill "$HOME/.windsurf/memories/finctl.md"          "Windsurf"        ;;
             4) install_skill "$HOME/.github/copilot-instructions.md"       "GitHub Copilot"  ;;
@@ -101,7 +101,7 @@ agents_menu() {
                 fi
                 ;;
             9)
-                install_skill "$HOME/.claude/skills/finctl.md"              "Claude Code"
+                install_skill "$HOME/.claude/skills/finctl/SKILL.md"         "Claude Code"
                 install_skill "$HOME/.cursor/rules/finctl.mdc"              "Cursor"
                 install_skill "$HOME/.windsurf/memories/finctl.md"          "Windsurf"
                 install_skill "$HOME/.github/copilot-instructions.md"       "GitHub Copilot"

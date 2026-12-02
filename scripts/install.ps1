@@ -69,7 +69,7 @@ function Select-Agents {
     $home = $env:USERPROFILE
 
     Write-Host "`nSelecione os agentes de IA para instalar a skill do finctl:" -ForegroundColor White
-    Write-Host "  1) Claude Code        ($home\.claude\skills\finctl.md)"
+    Write-Host "  1) Claude Code        ($home\.claude\skills\finctl\SKILL.md)"
     Write-Host "  2) Cursor             ($home\.cursor\rules\finctl.mdc)"
     Write-Host "  3) Windsurf           ($home\.windsurf\memories\finctl.md)"
     Write-Host "  4) GitHub Copilot     ($home\.github\copilot-instructions.md)"
@@ -86,7 +86,7 @@ function Select-Agents {
 
     foreach ($choice in $choices) {
         switch ($choice) {
-            "1" { Install-Skill "$home\.claude\skills\finctl.md"            "Claude Code"     }
+            "1" { Install-Skill "$home\.claude\skills\finctl\SKILL.md"            "Claude Code"     }
             "2" { Install-Skill "$home\.cursor\rules\finctl.mdc"            "Cursor"          }
             "3" { Install-Skill "$home\.windsurf\memories\finctl.md"        "Windsurf"        }
             "4" { Install-Skill "$home\.github\copilot-instructions.md"     "GitHub Copilot"  }
@@ -102,7 +102,7 @@ function Select-Agents {
                 }
             }
             "9" {
-                Install-Skill "$home\.claude\skills\finctl.md"            "Claude Code"
+                Install-Skill "$home\.claude\skills\finctl\SKILL.md"            "Claude Code"
                 Install-Skill "$home\.cursor\rules\finctl.mdc"            "Cursor"
                 Install-Skill "$home\.windsurf\memories\finctl.md"        "Windsurf"
                 Install-Skill "$home\.github\copilot-instructions.md"     "GitHub Copilot"
