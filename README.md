@@ -313,4 +313,4 @@ Ao registrar um novo usuário, as seguintes categorias são criadas automaticame
 finctl --version
 ```
 
-Versão atual: **1.0.0**
+Versão atual: **1.1.0**

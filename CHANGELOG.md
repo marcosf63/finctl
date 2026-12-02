@@ -7,6 +7,13 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [1.1.0] - 2026-12-02
+
+### Adicionado
+- Seção `## Skill para agentes de IA` no `CLAUDE.md` documentando `skill/finctl.md`
+
+---
+
 ## [1.0.0] - 2026-12-02
 
 ### Adicionado
@@ -115,6 +122,7 @@ seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Banco de dados SQLite local em `~/.finctl/data.db`
 - Valores formatados em Real brasileiro (R$ 1.234,56)
 
+[1.1.0]: https://github.com/marcosf63/finctl/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/marcosf63/finctl/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/marcosf63/finctl/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/marcosf63/finctl/compare/v0.7.0...v0.8.0
