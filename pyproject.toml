@@ -20,6 +20,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["finctl"]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
 # Setup instructions (using uv):
 # uv venv
 # source .venv/bin/activate
